@@ -37,29 +37,30 @@
   date: "2019"
   source: "Getty Images"
 
-   - file: "wall1.jpg"
+- file: "wall1.jpg"
   title: "Aerial view of Main Falls/Shankill dividng Peacewall that emphasizes scale of the wall"
   alt: "Illustrates divisions"
   date: "2023"
   source: "Getty Images"
 
-   - file: "sign.jpg"
+- file: "sign.jpg"
   title: "Tourists signing the main peacewall while on a black taxi tour of West Belfast"
   alt: "signing the peacewall"
   date: "2024"
   source: "Getty Images"
 
-  - file: "newmural.jpg"
+- file: "newmural.jpg"
   title: "New mural being painted on a wall that is covered with murals with assorted generally non-violent political themes"
   alt: "muralism in practice"
   date: "2019"
   source: "Getty Images"
 
-  - file: "peace-wall-signing.jpg"
+- file: "peace-wall-signing.jpg"
   title: "My sister signing her name on the main peacewall"
   alt: "A person writing a message with a marker on a green and pink peace wall covered in handwritten messages"
   date: "2026"
   source: "Mollie Young"
+  
 
 - file: "not-welcome-signage.jpg"
   title: "Banners and posters above a wall topped with anti-climb spikes"
