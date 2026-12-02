@@ -1,3 +1,4 @@
+
 - file: "photo1.png"
   title: "Alexandra Park Peacewall"
   alt: "Only park in Western Europe known to be divided by a physical barrier. This specific peacewall was erected in 1994 to prevent violence between Loyalist/Unionist and Republican/Nationalist communities."
@@ -9,3 +10,16 @@
   alt: "In 2011, a gate was installed into the wall to link the two sides of the park, and as of 2026 this gate remains open full time."
   date: "2013"
   source: "BBC Archive"
+
+- file: "peacegate.avif"
+  title: "Lanark Way Gate"
+  alt: "Lanark Way in the Shankill Road area of Belfast close to the peace wall separating the nationalist/republican Falls Road from the unionist/loyalist Shankill Road."
+  date: "2021"
+  source: "The Irish Times"
+
+  
+- file: "house.jxl"
+  title: "Home built right on peacewall"
+  alt: "This home sits on the peacewall that divided Navarra Place from Serpentine Road in north Belfast. The wall was removed in 2019 and replaced with a shared community park. This image, though, shows just how much the day to day lives of the people of Belfast are effected by the walls."
+  date: "2011"
+  source: "The Guardian"
