@@ -14,11 +14,16 @@
     .legend{ position:absolute; top:16px; right:16px; z-index:1000; background:rgba(10,14,28,0.86); color:#eaf0ff; padding:14px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.18); font-size:0.84rem; }
     .legend h2{ margin:0 0 10px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#9fb3d9; }
     .legend .row{ display:flex; align-items:center; gap:10px; margin:7px 0; }
+    .legend label.row{ cursor:pointer; user-select:none; }
+    .legend input[type=checkbox]{ margin:0; accent-color:#9fb3d9; cursor:pointer; flex:none; }
     .legend .sw{ width:24px; height:0; flex:none; }
     .legend .wall{ border-top:5px solid #ff8a3d; }
     .legend .mainwall{ border-top:6px solid #c04dff; }
     .legend .citydot{ width:16px; height:16px; border-radius:50%; background:#c04dff; border:2px solid #fff; flex:none; }
     .legend .conn{ border-top:4px dashed #00e5ff; }
+    .legend .vconn{ border-top:4px dashed #ffe500; }
+    .legend .mdot{ width:16px; height:16px; border-radius:50%; background:#ff4d8d; border:2px solid #fff; flex:none; }
+    .legend .vdot{ width:16px; height:16px; border-radius:50%; background:#ffe500; border:2px solid #fff; flex:none; }
     .num-icon{ display:flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:#ff8a3d; color:#0b1020; font-weight:700; font-size:0.76rem; border:2px solid #fff; cursor:pointer; }
     .num-icon.main{ background:#c04dff; }
     .leaflet-popup-content-wrapper{ background:#121831; color:#eaf0ff; border-radius:8px; }
@@ -27,11 +32,15 @@
     .pop{ width:230px; }
     .pop .hdr{ padding:11px 15px; border-radius:8px 8px 0 0; }
     .pop .hdr.main{ background:linear-gradient(135deg,#c04dff,#7a2fb0); }
+    .pop .hdr.vert{ background:linear-gradient(135deg,#ffe500,#b38f00); }
+    .pop .hdr.vert .name{ color:#1a1400; }
+    .pop.wide{ width:300px; }
+    .pop .desc.scroll{ max-height:240px; overflow-y:auto; padding-right:6px; }
+    .pop .hdr.mural{ background:linear-gradient(135deg,#ff4d8d,#b3245c); }
     .pop .hdr.wall{ background:linear-gradient(135deg,#ff8a3d,#c0552a); }
     .pop .hdr .name{ font-size:1.05rem; font-weight:700; color:#fff; }
     .pop .body{ padding:12px 15px; }
     .pop .desc{ font-size:0.88rem; line-height:1.5; color:#dfe7f7; }
-    .pop .date{ font-size:0.78rem; color:#9fb3d9; margin-bottom:6px; }
     .reset-btn{ position:absolute; bottom:24px; left:16px; z-index:1000; background:rgba(10,14,28,0.86); color:#eaf0ff; border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:0.82rem; }
     @keyframes flow { to { stroke-dashoffset:-1000; } }
     .flow-line{ stroke-dasharray:10 8; animation:flow 22s linear infinite; }
@@ -44,10 +53,12 @@
   </div>
   <div class="legend">
     <h2>Legend</h2>
-    <div class="row"><span class="sw wall"></span> Peace wall</div>
-    <div class="row"><span class="sw mainwall"></span> Main wall (muralism)</div>
-    <div class="row"><span class="citydot"></span> Main place / city</div>
-    <div class="row"><span class="sw conn"></span> Connection</div>
+    <label class="row"><input type="checkbox" data-layer="peace" checked><span class="sw wall"></span> Peace wall</label>
+    <label class="row"><input type="checkbox" data-layer="main" checked><span class="sw mainwall"></span> Main wall (muralism)</label>
+    <label class="row"><input type="checkbox" data-layer="place" checked><span class="citydot"></span> Main place / city</label>
+    <label class="row"><input type="checkbox" data-layer="mural" checked><span class="mdot"></span> Mural narrative shifts</label>
+    <label class="row"><input type="checkbox" data-layer="troubles" checked><span class="sw conn"></span> Troubles connection</label>
+    <label class="row"><input type="checkbox" data-layer="global" checked><span class="sw vconn"></span> Global connections</label>
   </div>
   <button class="reset-btn" onclick="resetView()">Back to all walls</button>
   <div id="map"></div>
@@ -59,74 +70,92 @@
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,opacity:0.9}).addTo(map);
 
     function clean(v){ return (v===null||v===undefined)?"":String(v).trim(); }
-    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-
-    // A wall is the MAIN wall only if the capital word MAIN is in its label or Name,
-    // for example the label "MAIN Peacewall". Words like "remain" or "mainly" in the
-    // Description no longer count.
-    function isMain(p){ return /\bMAIN\b/.test(clean(p.label)) || /\bMAIN\b/.test(clean(p.Name)); }
-
+    function hasMain(s){ return /\bMAIN\b/i.test(clean(s)); }
+    function isMain(p){ return hasMain(p.label) || hasMain(p.Name) || hasMain(p.Description); }
+    function isMural(p){ return clean(p.type).toLowerCase()==="mural"; }
+    function isVertical(p){ return clean(p.type).toLowerCase()==="vertical"; }
     function popupHtml(p,n){
       var name=(clean(p.Name)||clean(p.label)||"Peace wall"); if(n) name+=" (#"+n+")";
-      var hc=isMain(p)?"main":"wall";
-      var date=clean(p.Date); if(date.toLowerCase()==="none") date="";
-      var h='<div class="pop"><div class="hdr '+hc+'"><div class="name">'+esc(name)+'</div></div><div class="body">';
-      if(date) h+='<div class="date">'+esc(date)+'</div>';
-      if(clean(p.Description)) h+='<div class="desc">'+esc(clean(p.Description))+'</div>';
+      var vert=isVertical(p); var mur=isMural(p); var hc=vert?"vert":(mur?"mural":(isMain(p)?"main":"wall"));
+      var h='<div class="pop'+((vert||mur)?' wide':'')+'"><div class="hdr '+hc+'"><div class="name">'+name+'</div></div><div class="body">';
+      if(clean(p.Image)) h+='<img src="'+clean(p.Image)+'" alt="'+name.replace(/"/g,'&quot;')+'" style="display:block;width:100%;border-radius:4px;margin-bottom:8px">';
+      if(clean(p.Date)&&(vert||mur)) h+='<div class="desc" style="color:#9fb3d9;font-size:0.78rem;margin-bottom:6px">'+clean(p.Date)+'</div>';
+      if(clean(p.Description)) h+='<div class="desc'+((vert||mur)?' scroll':'')+'">'+clean(p.Description)+'</div>';
       return h+'</div></div>';
     }
 
-    var wallBounds=[]; var allBounds=null; var count=0; var seen={};
+    var wallBounds=[]; var allBounds=null; var count=0;
+    var groups={ peace:L.layerGroup().addTo(map), main:L.layerGroup().addTo(map), place:L.layerGroup().addTo(map), troubles:L.layerGroup().addTo(map), global:L.layerGroup().addTo(map), mural:L.layerGroup().addTo(map) };
 
     function addWalls(data){
-      (data.features||[]).forEach(function(f){
-        var g=f.geometry; if(!g) return;
-        var key=JSON.stringify(g); if(seen[key]) return; seen[key]=true;   // skip a shape that was already drawn
-        var p=f.properties||{}; count++; var n=count; var main=isMain(p);
-        var bounds, center;
-        if(g.type==="Point"){
-          var pt=[g.coordinates[1],g.coordinates[0]]; bounds=L.latLngBounds([pt,pt]); center=pt;
-        } else {
-          var lyr=L.geoJSON(f,{style:function(){ return main?{color:"#c04dff",weight:6,opacity:1}:{color:"#ff8a3d",weight:5,opacity:0.95}; }}).addTo(map);
-          lyr.bindPopup(popupHtml(p,n));
-          bounds=lyr.getBounds(); center=bounds.getCenter();
-        }
-        var icon=L.divIcon({html:'<div class="num-icon'+(main?" main":"")+'">'+n+'</div>',className:"",iconSize:[24,24]});
-        var mk=L.marker(center,{icon:icon}).addTo(map);
-        mk.bindPopup(popupHtml(p,n));
-        mk.on("click",function(){ map.flyToBounds(bounds,{maxZoom:17,padding:[40,40]}); });
-        wallBounds.push(L.latLngBounds(bounds.getSouthWest(),bounds.getNorthEast()));
+      (data.features||[]).forEach(function(f){ f._n=++count; });
+      [true,false].forEach(function(wantMain){
+        var grp=wantMain?groups.main:groups.peace;
+        L.geoJSON(data,{
+          filter:function(f){ return isMain(f.properties||{})===wantMain; },
+          style:function(f){ return wantMain?{color:"#c04dff",weight:6,opacity:1}:{color:"#ff8a3d",weight:5,opacity:0.95}; },
+          onEachFeature:function(f,lyr){
+            var p=f.properties||{}; var n=f._n;
+            lyr.bindPopup(popupHtml(p,n));
+            var c=lyr.getBounds().getCenter();
+            var icon=L.divIcon({html:'<div class="num-icon'+(wantMain?" main":"")+'">'+n+'</div>',className:"",iconSize:[24,24]});
+            var mk=L.marker(c,{icon:icon});
+            mk.bindPopup(popupHtml(p,n));
+            (function(bb){ mk.on("click",function(){ map.flyToBounds(bb,{maxZoom:17,padding:[40,40]}); }); })(lyr.getBounds());
+            grp.addLayer(lyr); grp.addLayer(mk);
+            wallBounds.push(lyr.getBounds());
+          }
+        });
       });
     }
 
     function curve(a,b){ var o=Math.hypot(b[0]-a[0],b[1]-a[1])*0.2; var m=[(a[0]+b[0])/2+o,(a[1]+b[1])/2]; var pts=[]; for(var t=0;t<=40;t++){var u=t/40; pts.push([(1-u)*(1-u)*a[0]+2*(1-u)*u*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*m[1]+u*u*b[1]]);} return pts; }
     function addCities(data){
-      var mainLL=null; var conn=[];
+      var mainLL=null; var conn=[]; var vconn=[];
       (data.features||[]).forEach(function(f){
         var p=f.properties||{}; var c=f.geometry.coordinates; var ll=[c[1],c[0]];
-        var main=/\bMAIN\b/.test(clean(p.Description))||(clean(p.type).toLowerCase()==="within");
-        if(main){ mainLL=ll; } else { conn.push(ll); }
-        var sz=main?24:16; var col=main?"#c04dff":"#00e5ff";
+        var vert=isVertical(p); var mur=isMural(p);
+        var main=!vert&&!mur&&(hasMain(p.Description)||(clean(p.type).toLowerCase()==="within"));
+        if(mur){ } else if(vert){ vconn.push(ll); } else if(main){ mainLL=ll; } else { conn.push(ll); }
+        var sz=main?24:16; var col=mur?"#ff4d8d":(vert?"#ffe500":(main?"#c04dff":"#00e5ff"));
         var dot=L.divIcon({html:'<div style="width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:'+col+';border:3px solid #fff;"></div>',className:"",iconSize:[sz,sz]});
-        L.marker(ll,{icon:dot,zIndexOffset:800}).addTo(map).bindPopup(popupHtml(p));
+        var tgt=mur?groups.mural:(vert?groups.global:(main?groups.place:groups.troubles));
+        L.marker(ll,{icon:dot,zIndexOffset:800}).bindPopup(popupHtml(p)).addTo(tgt);
       });
-      if(mainLL){ conn.forEach(function(ll){
+      function drawLinks(list,color,tgt){ list.forEach(function(ll){
         var path=curve([mainLL[0],mainLL[1]],[ll[0],ll[1]]);
-        L.polyline(path,{color:"#002b36",weight:8,opacity:0.5}).addTo(map);
-        L.polyline(path,{color:"#00e5ff",weight:4,opacity:1,className:"flow-line"}).addTo(map);
+        L.polyline(path,{color:"#002b36",weight:8,opacity:0.5}).addTo(tgt);
+        L.polyline(path,{color:color,weight:4,opacity:1,className:"flow-line"}).addTo(tgt);
       }); }
+      if(mainLL){ drawLinks(conn,"#00e5ff",groups.troubles); drawLinks(vconn,"#ffe500",groups.global); }
     }
 
-    function fitAll(){ if(!wallBounds.length) return; allBounds=L.latLngBounds(wallBounds[0].getSouthWest(),wallBounds[0].getNorthEast()); for(var i=1;i<wallBounds.length;i++){ allBounds.extend(wallBounds[i]); } map.fitBounds(allBounds,{padding:[60,60]}); }
+    var legendEl=document.querySelector(".legend");
+    L.DomEvent.disableClickPropagation(legendEl);
+    legendEl.querySelectorAll("input[data-layer]").forEach(function(cb){
+      cb.addEventListener("change",function(){
+        var g=groups[cb.getAttribute("data-layer")];
+        if(cb.checked) map.addLayer(g); else map.removeLayer(g);
+      });
+    });
+
+    function fitAll(){ if(!wallBounds.length) return; allBounds=wallBounds[0]; for(var i=1;i<wallBounds.length;i++){ allBounds=allBounds.extend(wallBounds[i]); } map.fitBounds(allBounds,{padding:[60,60]}); }
     window.resetView=function(){ if(allBounds){ map.flyToBounds(allBounds,{padding:[60,60]}); } };
 
-    // Each file loads on its own, so a missing file no longer stops the others.
-    function load(file){ return fetch(file).then(function(r){ if(!r.ok){ throw new Error(file+" "+r.status); } return r.json(); }); }
-    Promise.allSettled([load("lines.geojson"), load("points.geojson"), load("places.geojson")]).then(function(res){
-      if(res[0].status==="fulfilled"){ addWalls(res[0].value); } else { console.warn(res[0].reason); }
-      if(res[1].status==="fulfilled"){ addWalls(res[1].value); } else { console.warn(res[1].reason); }
-      if(res[2].status==="fulfilled"){ addCities(res[2].value); } else { console.warn(res[2].reason); }
-      fitAll();
+    function load(file, cb){ fetch(file).then(function(r){return r.json();}).then(cb).catch(function(e){ console.warn(file,e); }); }
+
+    load("lines.geojson", function(d){
+      load("points.geojson", function(d2){
+        /* points.geojson repeats the same walls as lines.geojson (and flags the main wall),
+           so merge the flags into the lines instead of drawing every wall twice.
+           This keeps numbering at 1 to N, one number per wall. */
+        (d2.features||[]).forEach(function(pf,i){
+          var lf=d.features[i];
+          if(lf && isMain(pf.properties||{}) && !isMain(lf.properties||{})){ lf.properties.label="MAIN "+clean(lf.properties.label); }
+        });
+        addWalls(d);
+        load("places.geojson", function(d3){ addCities(d3); fitAll(); });
+      });
     });
   </script>
 </body>
