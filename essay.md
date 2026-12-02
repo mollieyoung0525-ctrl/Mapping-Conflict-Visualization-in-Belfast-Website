@@ -50,6 +50,9 @@ My map can not show the lived experiences of the people of Belfast who even in a
 
 Throughout Belfast, the peacewalls that still stand, “play both positive and negative roles in controlling access, use of space, and in creating a sense of security and belonging – or insecurity and exclusion – in the urban environment”[^7]. Peacewalls no longer serve as necessary means through which violence is prevented, yet still these walls remain standing and their gates continue to close at night, serving as a symbolic reminder of the city's recent history. To some, this is a necessary reminder, as people talk “quite often [about] how ‘fragile the peace is"[^8]. But to others, these walls make true community reintegration, coexistence, and peace impossible. Peacewalls don’t just separate communities, they reinforce structural sectarian violence and division. People living closer to these walls have skewed experiences of division in their day to day lives and feel the continuous effects of sectarian division to a higher magnitude than those who live farther from said walls simply because their immediate environment is full of symbols and images that tell the history of conflict and express the current political climate[^9].
 
+
+![Expression of wanting walls removed](images/endwalls.jpeg)
+
 [^7]:McAtackney, L. (2011). Peace maintenance and political messages: The significance of walls during and after the Northern Irish ‘Troubles’. Journal of Social Archaeology, 11(1), 77-98. https://doi.org/10.1177/1469605310392321
 
 [^8]: Cohen, R. (2024). Language: The Last Major Conflict in Northern Ireland. Oxford Political Review. https://oxfordpoliticalreview.com/2024/08/13/language-the-last-major-conflict-in-northern-ireland/
