@@ -87,7 +87,7 @@ Cyprus: Nicosia, a divided capital where barricades were meant to be temporary b
 
 Gaza: The Gaza barrier resembles Belfast’s walls in that those who build it justify it as protection, and it is also a surface that people read politically. Israel has said its newest barrier inside Gaza is meant to prevent infiltration and protect troops and nearby Israeli communities[^13]. The key difference is that Gaza is not post-conflict, but rather provides a case of comparison to a wall in an active conflict zone, making Belfast’s peacewalls a test of whether a wall should still stand in a community once violence has ended. The Gaza comparison also connects to the International Solidarity Wall on my map, where Belfast’s residents use a portion of the Falls Road side of the Cupar Road peacewall (Wall 20) to speak about conflicts elsewhere in the world and build a sense of solidarity with conflict affected groups[^14]. 
 
-![Israel and Gaza border wall](images/gazawalls2.jpg)
+![Israel and Gaza border wall](images/gazawall2.jpg)
 
 [^13]: Keath, L., & Frankel, J. (2026, July 21). Israel is building a miles-long earthen barrier inside Gaza, entrenching its division. Associated Press. https://www.wral.com/news/ap/941ed-israel-is-building-a-miles-long-earthen-barrier-inside-gaza-entrenching-its-division/
 
