@@ -71,15 +71,23 @@ To analyze what is distinctive about Belfast’s walls, I compare them to five o
 
 Berlin: Like Belfast, Berlin was cut in two by a wall that later became a canvas for muralism. The Berlin Wall was imposed by a state to contain its own population and fell in 1989, while Belfast’s barriers separate neighbors and were often erected at residents’ request[^10]. Barriers remain a part of communities’ built environment in Belfast, while surviving pieces of the Berlin Wall are now part of an open air gallery. This comparison shows why Berlin’s model of demolition as a first step towards peace did not transfer to Belfast. 
 
+
+![East Side Gallery in Berlin contains remaining pieces of border wall](images/eastside.jpg)
+
 [^10]: Calame, J., & Charlesworth, E. (2009). Divided cities: Belfast, Beirut, Jerusalem, Mostar, and Nicosia. University of Pennsylvania Press. https://muse.jhu.edu/book/12077
 
 Cyprus: Nicosia, a divided capital where barricades were meant to be temporary but eventually hardened into a lasting line of division through a UN-controlled buffer zone that separates Greek and Turkish Cypriots, provides a close structural parallel to Belfast’s case [^11]. In both cities, “temporary” separation as a necessary means for safety outlasted times of conflict. Bereskin (2015) adds that in both cities barriers also became sites of shared activity, not just separation[^12]. Comparing Cyprus’ case to Belfast helped me read the peacewalls as active interfaces rather than strict borders. 
+
+
+![Nicosia wall muralism](images/nicosia.jxl)
 
 [^11]: Calame, J., & Charlesworth, E. (2009). Divided cities: Belfast, Beirut, Jerusalem, Mostar, and Nicosia. University of Pennsylvania Press. https://muse.jhu.edu/book/12077
 
 [^12]: Bereskin, E. (2015). Infrastructures of partition, infrastructures of juncture: Separation barriers and intercommunal contact in Belfast and Nicosia. New Diversities, 17(2). 
 
 Gaza: The Gaza barrier resembles Belfast’s walls in that those who build it justify it as protection, and it is also a surface that people read politically. Israel has said its newest barrier inside Gaza is meant to prevent infiltration and protect troops and nearby Israeli communities[^13]. The key difference is that Gaza is not post-conflict, but rather provides a case of comparison to a wall in an active conflict zone, making Belfast’s peacewalls a test of whether a wall should still stand in a community once violence has ended. The Gaza comparison also connects to the International Solidarity Wall on my map, where Belfast’s residents use a portion of the Falls Road side of the Cupar Road peacewall (Wall 20) to speak about conflicts elsewhere in the world and build a sense of solidarity with conflict affected groups[^14]. 
+
+![Israel and Gaza border wall](images/gazawalls2.jpg)
 
 [^13]: Keath, L., & Frankel, J. (2026, July 21). Israel is building a miles-long earthen barrier inside Gaza, entrenching its division. Associated Press. https://www.wral.com/news/ap/941ed-israel-is-building-a-miles-long-earthen-barrier-inside-gaza-entrenching-its-division/
 
